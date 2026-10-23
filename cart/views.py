@@ -107,3 +107,4 @@ def promo_remove(request):
         del request.session["promo_id"]
         messages.info(request, "РџСЂРѕРјРѕРєРѕРґ СѓРґР°Р»С‘РЅ.")
     return redirect("cart:detail")
+# Обработка добавления и удаления товаров
