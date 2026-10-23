@@ -105,3 +105,4 @@ def cancel_order(order):
         Book.objects.filter(pk=item.book_id).update(stock=F("stock") + item.quantity)
     order.status = Order.Status.CANCELLED
     order.save(update_fields=["status", "updated_at"])
+# Сервисный слой для транзакций
