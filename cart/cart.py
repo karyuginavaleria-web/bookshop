@@ -60,3 +60,4 @@ class Cart:
 
     def __len__(self):
         return sum(self.items.values())
+# Класс корзины для работы с сессиями
