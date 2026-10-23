@@ -70,3 +70,4 @@ def book_detail(request, pk):
         is_active=True,
     )
     return render(request, "catalog/book_detail.html", {"book": book})
+# Витрина каталога с поиском и фильтрами
