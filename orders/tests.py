@@ -177,3 +177,4 @@ class CheckoutTests(TestCase):
         self.book.refresh_from_db()
         self.assertEqual(order.status, Order.Status.CANCELLED)
         self.assertEqual(self.book.stock, 5)  # Р’РµСЂРЅСѓР»РѕСЃСЊ 2 РєРЅРёРіРё
+# Тесты для проверки транзакций и прав
