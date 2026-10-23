@@ -5,7 +5,12 @@ from django.urls import reverse
 
 class Genre(models.Model):
     name = models.CharField("Название", max_length=100, unique=True)
+    def __str__(self):
+        return self.name
 
+    def get_absolute_url(self):
+        return reverse("catalog:book_list_by_genre", args=[self.pk])
+    
     class Meta:
         verbose_name = "жанр"
         verbose_name_plural = "жанры"
@@ -64,6 +69,7 @@ class Book(models.Model):
     )
     cover = models.ImageField("Обложка", upload_to="books/", blank=True)
     is_active = models.BooleanField("Показывать в каталоге", default=True)
+    search_index = models.TextField(editable=False, blank=True, default="")
     created_at = models.DateTimeField("Добавлена", auto_now_add=True)
 
     class Meta:
@@ -79,6 +85,8 @@ class Book(models.Model):
 
     def __str__(self):
         return self.title
-
+    def save(self, *args, **kwargs):
+        self.search_index = f"{self.title} {self.description}".lower()
+        super().save(*args, **kwargs)
     def get_absolute_url(self):
         return reverse("catalog:detail", args=[self.pk])

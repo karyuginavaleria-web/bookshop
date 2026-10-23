@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ genre.name|default:"Каталог" }} — {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">
+    {{ genre.name|default:"Все книги" }}
+    {% if query %}<small class="text-muted">: поиск «{{ query }}»</small>{% endif %}
+  </h1>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <input class="form-control" type="search" name="q" value="{{ query }}"
+           placeholder="Поиск по названию и описанию">
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="author">
+      <option value="">Все авторы</option>
+      {% for author in authors %}
+        <option value="{{ author.id }}"
+          {% if selected_author == author.id|stringformat:"s" %}selected{% endif %}>
+          {{ author }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select class="form-select" name="year">
+      <option value="">Все годы</option>
+      {% for y in years %}
+        <option value="{{ y }}"
+          {% if selected_year == y|stringformat:"s" %}selected{% endif %}>{{ y }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select class="form-select" name="sort">
+      {% for value, option in sort_options.items %}
+        <option value="{{ value }}" {% if value == sort %}selected{% endif %}>{{ option.1 }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-1">
+    <button class="btn btn-outline-secondary w-100" type="submit">Найти</button>
+  </div>
+</form>
+
+<p class="text-muted small">Найдено книг: {{ page.paginator.count }}</p>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+  {% for book in page %}
+    <div class="col">
+      {% include "catalog/_book_card.html" %}
+    </div>
+  {% empty %}
+    <p class="text-muted">Книг не найдено.</p>
+  {% endfor %}
+</div>
+
+{% if page.has_other_pages %}
+<nav class="mt-4">
+  <ul class="pagination">
+    {% if page.has_previous %}
+      <li class="page-item"><a class="page-link" href="{% querystring page=page.previous_page_number %}">←</a></li>
+    {% endif %}
+    {% for number in page.paginator.page_range %}
+      <li class="page-item {% if number == page.number %}active{% endif %}">
+        <a class="page-link" href="{% querystring page=number %}">{{ number }}</a>
+      </li>
+    {% endfor %}
+    {% if page.has_next %}
+      <li class="page-item"><a class="page-link" href="{% querystring page=page.next_page_number %}">→</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

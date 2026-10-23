@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ book.title }} — {{ block.super }}{% endblock %}
+
+{% block content %}
+<nav class="mb-3">
+  <a href="{% url 'catalog:book_list' %}">Каталог</a> /
+  <a href="{{ book.genre.get_absolute_url }}">{{ book.genre.name }}</a> /
+  {{ book.title }}
+</nav>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    {% if book.cover %}
+      <img class="img-fluid w-100 product-photo" src="{{ book.cover.url }}" alt="{{ book.title }}">
+    {% else %}
+      <img class="img-fluid w-100 product-photo" src="{% static 'img/no-image.svg' %}" alt="Нет обложки">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h1 class="h3">{{ book.title }}</h1>
+
+    <p class="text-muted">
+      {% for author in book.authors.all %}
+        {{ author }}{% if not forloop.last %}, {% endif %}
+      {% endfor %}
+    </p>
+
+    <p class="price my-3">{{ book.price|floatformat:"-2g" }} ₽</p>
+
+    {% if book.stock > 0 %}
+      <p class="text-success">В наличии: {{ book.stock }} шт.</p>
+    {% else %}
+      <p class="text-danger">Нет в наличии</p>
+    {% endif %}
+    {% if book.stock > 0 %}
+<form class="d-flex gap-2 mb-3" style="max-width: 260px" method="post"
+      action="{% url 'cart:add' book.pk %}">
+  {% csrf_token %}
+  <input class="form-control" type="number" name="quantity" value="1" min="1" max="{{ book.stock }}">
+  <button class="btn btn-primary text-nowrap" type="submit">В корзину</button>
+</form>
+{% endif %}
+    <dl class="row small">
+      <dt class="col-sm-5">Издательство</dt><dd class="col-sm-7">{{ book.publisher }}</dd>
+      <dt class="col-sm-5">Год издания</dt><dd class="col-sm-7">{{ book.year }}</dd>
+      <dt class="col-sm-5">Жанр</dt><dd class="col-sm-7">{{ book.genre }}</dd>
+      <dt class="col-sm-5">Возрастная маркировка</dt>
+      <dd class="col-sm-7">{{ book.get_age_rating_display }}</dd>
+    </dl>
+
+    <p>{{ book.description|linebreaksbr }}</p>
+  </div>
+</div>
+{% endblock %}

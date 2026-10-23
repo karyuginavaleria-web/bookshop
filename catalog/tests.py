@@ -61,11 +61,11 @@ class CatalogTests(TestCase):
         self.assertContains(response, self.book.title)
         self.assertNotContains(response, self.other.title)
 
-def test_book_detail_shows_price_and_stock(self):
-    response = self.client.get(self.book.get_absolute_url())
-    self.assertEqual(response.status_code, 200)
-    self.assertEqual(response.context["book"].price, Decimal("1000"))
-    self.assertContains(response, "В наличии")
+    def test_book_detail_shows_price_and_stock(self):
+        response = self.client.get(self.book.get_absolute_url())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["book"].price, Decimal("1000"))
+        self.assertContains(response, "В наличии")
 
     def test_pagination(self):
         for i in range(10):

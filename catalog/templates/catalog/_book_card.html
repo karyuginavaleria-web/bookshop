@@ -1,0 +1,28 @@
+{% load static %}
+<div class="card h-100 product-card">
+  <a href="{{ book.get_absolute_url }}">
+    {% if book.cover %}
+      <img class="card-img-top" src="{{ book.cover.url }}" alt="{{ book.title }}">
+    {% else %}
+      <img class="card-img-top" src="{% static 'img/no-image.svg' %}" alt="Нет обложки">
+    {% endif %}
+  </a>
+  <div class="card-body d-flex flex-column">
+    <a class="card-title text-decoration-none text-body mb-2" href="{{ book.get_absolute_url }}">
+      {{ book.title }}
+    </a>
+    <div class="small text-muted mb-2">
+      {% for author in book.authors.all %}
+        {{ author }}{% if not forloop.last %}, {% endif %}
+      {% endfor %}
+    </div>
+    <div class="mt-auto">
+      <div class="price">{{ book.price|floatformat:"-2g" }} ₽</div>
+      {% if book.stock > 0 %}
+        <small class="text-success">В наличии: {{ book.stock }} шт.</small>
+      {% else %}
+        <small class="text-danger">Нет в наличии</small>
+      {% endif %}
+    </div>
+  </div>
+</div>
