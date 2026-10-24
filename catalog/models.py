@@ -90,4 +90,4 @@ class Book(models.Model):
         super().save(*args, **kwargs)
     def get_absolute_url(self):
         return reverse("catalog:detail", args=[self.pk])
-# Модели каталога: книги, жанры, авторы
+

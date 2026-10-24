@@ -39,4 +39,3 @@ class PromoCode(models.Model):
 
     def __str__(self):
         return self.code
-# Модель промокодов (модуль М2)

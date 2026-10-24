@@ -11,13 +11,21 @@
 </nav>
 
 <div class="row g-4">
+  <!-- Блок с картинкой -->
   <div class="col-md-6">
     {% if book.cover %}
-      <img class="img-fluid w-100 product-photo" src="{{ book.cover.url }}" alt="{{ book.title }}">
+      <img class="img-fluid w-100 product-photo" src="{{ book.cover.url }}" alt="{{ book.title }}" 
+           style="max-height: 400px; object-fit: contain; background: #f8f9fa; padding: 10px;">
     {% else %}
-      <img class="img-fluid w-100 product-photo" src="{% static 'img/no-image.svg' %}" alt="Нет обложки">
+      <!-- Красивая заглушка для страницы книги -->
+      <div class="d-flex align-items-center justify-content-center" 
+           style="height: 400px; background-color: #e9ecef; color: #6c757d; border-radius: 0.375rem;">
+        <span style="font-size: 1.25rem; font-weight: 500;">Нет обложки</span>
+      </div>
     {% endif %}
   </div>
+
+  <!-- Блок с описанием -->
   <div class="col-md-6">
     <h1 class="h3">{{ book.title }}</h1>
 
@@ -31,18 +39,19 @@
 
     {% if book.stock > 0 %}
       <p class="text-success">В наличии: {{ book.stock }} шт.</p>
+      
+      <!-- Форма добавления в корзину -->
+      <form class="d-flex gap-2 mb-3" style="max-width: 260px" method="post"
+            action="{% url 'cart:add' book.pk %}">
+        {% csrf_token %}
+        <input class="form-control" type="number" name="quantity" value="1" min="1" max="{{ book.stock }}">
+        <button class="btn btn-primary text-nowrap" type="submit">В корзину</button>
+      </form>
     {% else %}
       <p class="text-danger">Нет в наличии</p>
     {% endif %}
-    {% if book.stock > 0 %}
-<form class="d-flex gap-2 mb-3" style="max-width: 260px" method="post"
-      action="{% url 'cart:add' book.pk %}">
-  {% csrf_token %}
-  <input class="form-control" type="number" name="quantity" value="1" min="1" max="{{ book.stock }}">
-  <button class="btn btn-primary text-nowrap" type="submit">В корзину</button>
-</form>
-{% endif %}
-    <dl class="row small">
+
+    <dl class="row small mt-4">
       <dt class="col-sm-5">Издательство</dt><dd class="col-sm-7">{{ book.publisher }}</dd>
       <dt class="col-sm-5">Год издания</dt><dd class="col-sm-7">{{ book.year }}</dd>
       <dt class="col-sm-5">Жанр</dt><dd class="col-sm-7">{{ book.genre }}</dd>

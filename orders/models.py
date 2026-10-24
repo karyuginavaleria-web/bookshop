@@ -89,4 +89,3 @@ class OrderItem(models.Model):
     @property
     def total(self):
         return self.price * self.quantity
-# Модели заказов и позиций заказов

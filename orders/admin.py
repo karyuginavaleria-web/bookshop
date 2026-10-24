@@ -57,4 +57,3 @@ class OrderAdmin(admin.ModelAdmin):
         for order in orders:
             cancel_order(order)  # Вызываем наш сервис, который вернет остатки!
         self.message_user(request, f"Отменено заказов: {len(orders)}")
-# ��������� ������ ���������
