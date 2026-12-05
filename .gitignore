@@ -1,5 +1,16 @@
+# Python / Django
 venv/
 __pycache__/
 *.pyc
 db.sqlite3
 media/
+
+# Секреты (пример .env.example в Git остаётся)
+.env
+.env.*
+!.env.example
+
+# Node / React
+node_modules/
+dist/
+*.local
