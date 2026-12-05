@@ -3,12 +3,16 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/catalog/", include("catalog.api")),
+    path("api/auth/", include("accounts.api")),
     path("accounts/", include("accounts.urls")),
     path("cart/", include("cart.urls")),
-    path("orders/", include("orders.urls")),  # <-- ДОБАВЬ ВОТ ЭТУ СТРОКУ
+    path("orders/", include("orders.urls")),
     path("", include("catalog.urls")),
+    path("api/orders/", include("orders.api_urls")),
 ]
 
 if settings.DEBUG:

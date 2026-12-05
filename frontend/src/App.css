@@ -574,3 +574,429 @@ a.title-link:hover {
   gap: 8px;
   margin: 24px 0;
 }
+
+/* Обложки книг */
+.product-cover {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 280px;
+  object-fit: contain;
+  margin: 0 auto 16px;
+}
+
+/* Карточки книг */
+.card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.card h2 {
+  overflow-wrap: anywhere;
+}
+
+.card-author {
+  color: #64748b;
+  margin: 8px 0;
+}
+
+/* Страница отдельной книги */
+.book-details {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.book-details .product-cover {
+  max-width: 280px;
+  height: 380px;
+}
+
+@media (max-width: 600px) {
+  .book-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Книжный магазин ===== */
+
+:root {
+  --book-primary: #315b91;
+  --book-dark: #203653;
+  --book-accent: #d7ad75;
+  --book-bg: #f5f3ef;
+  --book-text: #263449;
+}
+
+body {
+  background: var(--book-bg);
+  color: var(--book-text);
+}
+
+/* Каталог */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+/* Карточки */
+.card {
+  background: #fff;
+  border: 1px solid #e8e4dc;
+  border-radius: 16px;
+  padding: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(37, 51, 72, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(37, 51, 72, 0.12);
+}
+
+.card h2 {
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 14px 0;
+}
+
+.card-author {
+  color: #788493;
+  font-size: 14px;
+}
+
+/* Обложки */
+.book-cover-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  margin-bottom: 16px;
+  min-height: 280px;
+}
+
+.product-cover {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  height: 280px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 5px;
+  filter: drop-shadow(4px 6px 5px rgba(0, 0, 0, 0.16));
+  transition: transform 0.25s ease;
+}
+
+.card:hover .product-cover {
+  transform: scale(1.035);
+}
+
+/* Заглушка для отсутствующей обложки */
+.book-placeholder {
+  width: 100%;
+  max-width: 190px;
+  height: 280px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #344d6c, #172b45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  color: #fff;
+  text-align: center;
+  box-shadow: 6px 8px 15px rgba(26, 40, 60, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.book-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(224, 192, 143, 0.65);
+  border-radius: 4px;
+}
+
+.placeholder-icon {
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.placeholder-label {
+  color: #e4c69b;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.placeholder-title {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.placeholder-author {
+  color: #d5dce5;
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+.placeholder-caption {
+  font-size: 11px;
+  color: #8793a2;
+  margin-top: 10px;
+}
+
+/* Кнопки */
+.card button {
+  width: 100%;
+  border-radius: 9px;
+  background: var(--book-primary);
+  transition: background 0.2s ease;
+}
+
+.card button:hover:not(:disabled) {
+  background: var(--book-dark);
+}
+
+/* Категории */
+.card-category {
+  display: inline-block;
+  background: #edf1f7;
+  color: #526b8b;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Цена */
+.card-price {
+  color: var(--book-dark);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Страница книги */
+.book-details {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 36px;
+  align-items: start;
+  background: #fff;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(37, 51, 72, 0.06);
+}
+
+.book-details .product-cover {
+  max-width: 260px;
+  height: 380px;
+}
+
+.book-details .book-placeholder {
+  max-width: 260px;
+  height: 380px;
+}
+
+@media (max-width: 600px) {
+  .product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .book-cover-link {
+    min-height: 220px;
+  }
+
+  .product-cover,
+  .book-placeholder {
+    height: 220px;
+  }
+
+  .book-details {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}
+
+/* ===== ШАПКА САЙТА ===== */
+
+.header {
+  background: #203653;
+  color: white;
+  padding: 18px 0;
+}
+
+.header-inner {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  color: #f0c987;
+}
+
+.logo-icon {
+  font-size: 30px;
+}
+
+.catalog-info {
+  display: flex;
+  gap: 18px;
+  font-size: 15px;
+  color: #dce6f3;
+}
+
+.nav,
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav a,
+.auth-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.nav a:hover,
+.auth-links a:hover {
+  color: #f0c987;
+}
+
+.auth-links button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #e6b96f;
+  color: #203653;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cart-total {
+  color: #f0c987;
+  font-weight: 700;
+}
+
+/* ===== ФОРМЫ ВХОДА И РЕГИСТРАЦИИ ===== */
+
+.details {
+  width: min(650px, 92%);
+  margin: 50px auto;
+  padding: 35px;
+  background: white;
+  border: 1px solid #e1e6ed;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(32, 54, 83, 0.08);
+}
+
+.details h2 {
+  margin: 0 0 28px;
+  color: #203653;
+  font-size: 28px;
+}
+
+.details form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.details label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #34445a;
+}
+
+.details input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #d5dce6;
+  border-radius: 9px;
+  background: #f8fafc;
+  font-size: 16px;
+}
+
+.details input:focus {
+  outline: none;
+  border-color: #3976dc;
+  box-shadow: 0 0 0 3px rgba(57, 118, 220, 0.12);
+}
+
+.details form button {
+  margin-top: 10px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #3976dc;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.details form button:hover {
+  background: #285fbd;
+}
+
+.details a {
+  color: #3976dc;
+}
+
+.error {
+  color: #d33b3b;
+  font-size: 14px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+@media (max-width: 700px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .catalog-info,
+  .nav,
+  .auth-links {
+    flex-wrap: wrap;
+  }
+
+  .details {
+    padding: 22px;
+  }
+}

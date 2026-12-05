@@ -1,6 +1,6 @@
+
 import { useState } from 'react'
 import { formatPrice } from '../utils/format.js'
-import { getDiscount, isPromoValid } from '../utils/promo.js'
 
 const initialForm = {
   name: '',
@@ -15,24 +15,27 @@ const initialForm = {
 
 function validate(form) {
   const errors = {}
+
   if (form.name.trim().length < 2) {
     errors.name = 'Укажите имя'
   }
+
   if (form.phone.replace(/\D/g, '').length !== 11) {
     errors.phone = 'Номер телефона должен содержать 11 цифр'
   }
-  if (form.email !== '' && !form.email.includes('@')) {
+
+  if (form.email && !form.email.includes('@')) {
     errors.email = 'Некорректный адрес почты'
   }
-  if (form.delivery === 'courier' && form.address.trim() === '') {
+
+  if (form.delivery === 'courier' && !form.address.trim()) {
     errors.address = 'Укажите адрес доставки'
   }
-  if (!isPromoValid(form.promo)) {
-    errors.promo = 'Неверный промокод'
-  }
+
   if (!form.agree) {
     errors.agree = 'Нужно согласие на обработку персональных данных'
   }
+
   return errors
 }
 
@@ -42,24 +45,33 @@ function CheckoutForm({ total, isSubmitting, submitError, onSubmit, onCancel }) 
 
   const errors = validate(form)
   const hasErrors = Object.keys(errors).length > 0
-  const discount = getDiscount(total, form.promo)
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target
-    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value,
+    }))
   }
 
   function handleSubmit(e) {
     e.preventDefault()
     setSubmitted(true)
-    if (hasErrors) {
-      return
-    }
-    onSubmit(form)
+
+    if (hasErrors) return
+
+    onSubmit({
+      ...form,
+      full_name: form.name.trim(),
+      address: form.delivery === 'courier' ? form.address.trim() : 'Самовывоз',
+    })
   }
 
   function showError(field) {
-    return submitted && errors[field] && <p className="error">{errors[field]}</p>
+    return submitted && errors[field]
+      ? <p className="error">{errors[field]}</p>
+      : null
   }
 
   return (
@@ -86,12 +98,18 @@ function CheckoutForm({ total, isSubmitting, submitError, onSubmit, onCancel }) 
 
       <label>
         Электронная почта
-        <input name="email" type="email" value={form.email} onChange={handleChange} />
+        <input
+          name="email"
+          type="email"
+          value={form.email}
+          onChange={handleChange}
+        />
       </label>
       {showError('email')}
 
       <fieldset>
         <legend>Способ получения</legend>
+
         <label className="inline">
           <input
             type="radio"
@@ -102,6 +120,7 @@ function CheckoutForm({ total, isSubmitting, submitError, onSubmit, onCancel }) 
           />
           Самовывоз
         </label>
+
         <label className="inline">
           <input
             type="radio"
@@ -118,7 +137,11 @@ function CheckoutForm({ total, isSubmitting, submitError, onSubmit, onCancel }) 
         <>
           <label>
             Адрес доставки *
-            <input name="address" value={form.address} onChange={handleChange} />
+            <input
+              name="address"
+              value={form.address}
+              onChange={handleChange}
+            />
           </label>
           {showError('address')}
         </>
@@ -126,14 +149,18 @@ function CheckoutForm({ total, isSubmitting, submitError, onSubmit, onCancel }) 
 
       <label>
         Комментарий к заказу
-        <textarea name="comment" rows={3} value={form.comment} onChange={handleChange} />
+        <textarea
+          name="comment"
+          rows={3}
+          value={form.comment}
+          onChange={handleChange}
+        />
       </label>
 
       <label>
         Промокод
         <input name="promo" value={form.promo} onChange={handleChange} />
       </label>
-      {showError('promo')}
 
       <label className="inline">
         <input
@@ -146,15 +173,17 @@ function CheckoutForm({ total, isSubmitting, submitError, onSubmit, onCancel }) 
       </label>
       {showError('agree')}
 
-      {discount > 0 && <p className="discount-line">Скидка: {formatPrice(discount)}</p>}
-      <p className="cart-total">К оплате: {formatPrice(total - discount)}</p>
+      <p className="cart-total">К оплате: {formatPrice(total)}</p>
+
       {submitError && (
         <p className="error">Не удалось оформить заказ: {submitError}</p>
       )}
+
       <div className="cart-actions">
-        <button type="submit" disabled={isSubmitting || (submitted && hasErrors)}>
+        <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Отправка…' : 'Подтвердить заказ'}
         </button>
+
         <button type="button" className="secondary" onClick={onCancel}>
           Назад
         </button>

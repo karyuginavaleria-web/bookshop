@@ -1,3 +1,4 @@
+
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Footer from './Footer.jsx'
@@ -16,7 +17,7 @@ function Layout() {
       <main className="page">
         <Outlet />
       </main>
-      <Footer shopName="ТехноМаркет" year={new Date().getFullYear()} />
+      <Footer shopName="Книжный мир" year={new Date().getFullYear()} />
     </>
   )
 }
